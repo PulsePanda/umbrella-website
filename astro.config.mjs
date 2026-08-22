@@ -10,7 +10,7 @@ export default defineConfig({
   integrations: [sitemap({
     filter: (page) => {
       const path = new URL(page).pathname;
-      return !['/gis/', '/sja/', '/ohm/', '/sja-launchpad/'].includes(path);
+      return !['/gis/', '/sja/', '/ohm/', '/sja-1st-grade-launchpad/', '/sja-2nd-grade-launchpad/'].includes(path);
     },
   })],
   vite: {

@@ -180,8 +180,18 @@ function renderLoginPage(schoolName: string, slug: string, error: boolean): stri
 </html>`;
 }
 
+// Retired slugs. _redirects doesn't apply to requests that pass through Functions,
+// so redirects live here. 302 so managed Chromebook bookmarks don't cache it forever.
+const REDIRECTS: Record<string, string> = {
+  '/sja-launchpad': '/sja-2nd-grade-launchpad/',
+};
+
 export const onRequest: PagesFunction<Env> = async (context) => {
   const url = new URL(context.request.url);
+
+  const redirectTo = REDIRECTS[url.pathname.replace(/\/+$/, '').toLowerCase()];
+  if (redirectTo) return Response.redirect(new URL(redirectTo, url.origin).toString(), 302);
+
   const slug = getSchoolSlug(url.pathname);
 
   if (!slug) return context.next();
